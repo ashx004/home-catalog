@@ -1,0 +1,7 @@
+<h1><%= @movie.title %></h1>
+<h2>Director: <%= @movie.director %></h2>
+<h2>Movie length: <%= @movie.movie_length %></h2>
+
+<%= link_to "Edit", edit_movie_path(@movie) %>
+<%= link_to "Back", movies_path %>
+<%= button_to "Delete", @movie, method: :delete, data: { turbo_confirm: "Are you sure?" } %>

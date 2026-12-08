@@ -1,0 +1,13 @@
+<div>
+    <h1>Books</h1>
+
+    <%= link_to "New movie", new_movie_path %>
+
+    <div id="movies">
+      <% @movies.each do |movie| %>
+        <div>
+            <%= link_to movie.title, movie_path(movie) %>
+        </div>
+      <% end %>
+    </div>
+</div>
