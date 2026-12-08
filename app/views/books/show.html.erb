@@ -1,12 +1,13 @@
 <div class="media-details">
   <div class="media-info">
-    <h1><%= @book.title %></h1>
-    <div class="media-metadata">
-      <h2>Author: <%= @book.author %></h2>
-      <h2>Page count: <%= @book.page_count %></h2>
-      <h2>ISBN: <%= @book.isbn %></h2>
-    </div>
-
+    <% cache @book do %>
+        <h1><%= @book.title %></h1>
+        <div class="media-metadata">
+          <h2>Author: <%= @book.author %></h2>
+          <h2>Page count: <%= @book.page_count %></h2>
+          <h2>ISBN: <%= @book.isbn %></h2>
+        </div>
+    <% end %>
     <div class="action-row">
       <%= link_to "Edit", edit_book_path(@book), class: "button button-primary" %>
       <%= link_to "Back", books_path, class: "button button-secondary" %>

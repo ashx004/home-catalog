@@ -1,11 +1,13 @@
 <div class="media-details">
   <div class="media-info">
-    <h1><%= @movie.title %></h1>
-    <div class="media-metadata">
-      <h2>Director: <%= @movie.director %></h2>
-      <h2>Movie length: <%= @movie.movie_length %></h2>
-      <h2>Release year: <%= @movie.release_year %></h2>
-    </div>
+    <% cache @movie do %>
+        <h1><%= @movie.title %></h1>
+        <div class="media-metadata">
+          <h2>Director: <%= @movie.director %></h2>
+          <h2>Movie length: <%= @movie.movie_length %></h2>
+          <h2>Release year: <%= @movie.release_year %></h2>
+        </div>
+    <% end %>
 
     <div class="action-row">
       <%= link_to "Edit", edit_movie_path(@movie), class: "button button-primary" %>
