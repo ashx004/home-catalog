@@ -15,6 +15,10 @@
     <%= form.text_field :movie_length %>
   </div>
   <div>
+    <%= form.label :release_year %>
+    <%= form.number_field :release_year, min: 1888, max: Date.current.year + 1 %>
+  </div>
+  <div>
     <%= form.submit class: "button button-primary" %>
   </div>
 <% end %>

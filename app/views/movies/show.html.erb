@@ -1,9 +1,21 @@
-<h1><%= @movie.title %></h1>
-<h2>Director: <%= @movie.director %></h2>
-<h2>Movie length: <%= @movie.movie_length %></h2>
+<div class="media-details">
+  <div class="media-info">
+    <h1><%= @movie.title %></h1>
+    <div class="media-metadata">
+      <h2>Director: <%= @movie.director %></h2>
+      <h2>Movie length: <%= @movie.movie_length %></h2>
+      <h2>Release year: <%= @movie.release_year %></h2>
+    </div>
 
-<div class="action-row">
-  <%= link_to "Edit", edit_movie_path(@movie), class: "button button-primary" %>
-  <%= link_to "Back", movies_path, class: "button button-secondary" %>
-  <%= button_to "Delete", @movie, method: :delete, class: "button button-danger", form_class: "inline-action", data: { turbo_confirm: "Are you sure?" } %>
+    <div class="action-row">
+      <%= link_to "Edit", edit_movie_path(@movie), class: "button button-primary" %>
+      <%= link_to "Back", movies_path, class: "button button-secondary" %>
+      <%= button_to "Delete", @movie, method: :delete, class: "button button-danger", form_class: "inline-action", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
+
+  <%= image_tag @movie.poster_url,
+    alt: "Poster for #{@movie.title}",
+    class: "media-cover",
+    onerror: "this.style.display='none'" if @movie.poster_url %>
 </div>

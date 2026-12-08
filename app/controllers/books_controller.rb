@@ -44,6 +44,6 @@ class BooksController < ApplicationController
     end
 
     def book_params
-      params.expect(book: [ :title, :author, :page_count ])
+      params.expect(book: [ :title, :author, :page_count, :isbn ])
     end
 end
