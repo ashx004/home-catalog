@@ -1,4 +1,6 @@
 class MoviesController < ApplicationController
+  before_action :set_movie, only: %i[ show edit destroy update ]
+
   def index
     @movies = Movie.all
   end
@@ -20,13 +22,28 @@ class MoviesController < ApplicationController
     end
   end
 
+  def edit
+  end
+
   def destroy
     @movie.destroy
     redirect_to movies_path
   end
 
+  def update
+    if @movie.update(movie_params)
+      redirect_to movies_path
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
+    def set_movie
+      @movie = Movie.find(params[:id])
+    end
+
     def movie_params
-      params.expect(movie: [ :title, :director, :length ])
+      params.expect(movie: [ :title, :director, :movie_length ])
     end
 end

@@ -1,13 +1,12 @@
-<div>
-    <h1>Books</h1>
+<div class="page-header">
+  <h1>Movies</h1>
+  <%= link_to "New movie", new_movie_path, class: "button button-primary" %>
+</div>
 
-    <%= link_to "New movie", new_movie_path %>
-
-    <div id="movies">
-      <% @movies.each do |movie| %>
-        <div>
-            <%= link_to movie.title, movie_path(movie) %>
-        </div>
-      <% end %>
+<div class="resource-list" id="movies">
+  <% @movies.each do |movie| %>
+    <div class="resource-card">
+      <%= link_to movie.title, movie_path(movie) %>
     </div>
+  <% end %>
 </div>

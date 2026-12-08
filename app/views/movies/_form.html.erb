@@ -1,4 +1,4 @@
-<%= form_with model: movie do |form| %>
+<%= form_with model: movie, class: "resource-form" do |form| %>
   <% if form.object.errors.any? %>
     <p class="error"><%= form.object.errors.full_messages.first %></p>
   <% end %>
@@ -15,6 +15,6 @@
     <%= form.text_field :movie_length %>
   </div>
   <div>
-    <%= form.submit %>
+    <%= form.submit class: "button button-primary" %>
   </div>
 <% end %>

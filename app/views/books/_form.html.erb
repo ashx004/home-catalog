@@ -1,4 +1,4 @@
-<%= form_with model: book do |form| %>
+<%= form_with model: book, class: "resource-form" do |form| %>
   <% if form.object.errors.any? %>
     <p class="error"><%= form.object.errors.full_messages.first %></p>
   <% end %>
@@ -20,6 +20,6 @@
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit class: "button button-primary" %>
   </div>
 <% end %>

@@ -2,7 +2,10 @@
 <h2>Author: <%= @book.author %></h2>
 <h2>Page count: <%= @book.page_count %></h2>
 <h2>ISBN: <%= @book.isbn %></h2>
+<%= image_tag @book.cover_url, alt: "Cover of #{@book.title}" if @book.cover_url %>
 
-<%= link_to "Edit", edit_book_path(@book) %>
-<%= link_to "Back", books_path %>
-<%= button_to "Delete", @book, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+<div class="action-row">
+  <%= link_to "Edit", edit_book_path(@book), class: "button button-primary" %>
+  <%= link_to "Back", books_path, class: "button button-secondary" %>
+  <%= button_to "Delete", @book, method: :delete, class: "button button-danger", form_class: "inline-action", data: { turbo_confirm: "Are you sure?" } %>
+</div>

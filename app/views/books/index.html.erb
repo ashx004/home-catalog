@@ -1,11 +1,12 @@
-<h1>Books</h1>
+<div class="page-header">
+  <h1>Books</h1>
+  <%= link_to "New book", new_book_path, class: "button button-primary" %>
+</div>
 
-<%= link_to "New book", new_book_path %>
-
-<div id="books">
+<div class="resource-list" id="books">
   <% @books.each do |book| %>
-    <div>
-        <%= link_to book.title, book_path(book) %>
+    <div class="resource-card">
+      <%= link_to book.title, book_path(book) %>
     </div>
   <% end %>
 </div>
