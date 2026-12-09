@@ -1,6 +1,9 @@
 class Book < ApplicationRecord
+  belongs_to :user
+
   validates :title, presence: true
   validates :author, presence: true
+  validates :isbn, presence: true
 
   def cover_url(size: "M")
     return if isbn.blank?

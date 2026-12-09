@@ -2,21 +2,20 @@ class BooksController < ApplicationController
   before_action :set_book, only: %i[ show edit update destroy ]
 
   def index
-    @books = Book.all
+    @books = Current.user.books
   end
 
   def show
-    @book = Book.find(params[:id])
   end
 
   def new
-    @book = Book.new
+    @book = Current.user.books.build
   end
 
   def create
-    @book = Book.new(book_params)
+    @book = Current.user.books.build(book_params)
     if @book.save
-      redirect_to root_path
+      redirect_to @book
     else
       render :new, status: :unprocessable_entity
     end
@@ -27,7 +26,7 @@ class BooksController < ApplicationController
 
   def update
     if @book.update(book_params)
-      redirect_to books_path
+      redirect_to @book
     else
       render :edit, status: :unprocessable_entity
     end
@@ -40,7 +39,7 @@ class BooksController < ApplicationController
 
   private
     def set_book
-      @book = Book.find(params[:id])
+      @book = Current.user.books.find(params[:id])
     end
 
     def book_params

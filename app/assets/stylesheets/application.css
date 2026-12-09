@@ -21,6 +21,7 @@ body {
 .site-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: 4.5rem;
   padding: 0 1.5rem;
   border-bottom: 1px solid #e2e8f0;
@@ -37,6 +38,17 @@ body {
   text-decoration: none;
 }
 
+.header-actions,
+.header-session {
+  margin: 0;
+}
+
+.header-log-out {
+  min-height: 2.3rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+}
+
 .app-shell {
   width: min(100% - 2rem, 50rem);
   margin: 0 auto;
@@ -50,6 +62,14 @@ h1 {
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 a {
@@ -135,6 +155,10 @@ a:hover { color: #1d4ed8; }
   margin-top: 1.5rem;
 }
 
+.catalog-home .action-row {
+  margin-top: 0;
+}
+
 .inline-action {
   margin: 0;
 }
@@ -193,6 +217,69 @@ a:hover { color: #1d4ed8; }
   margin-block: auto;
 }
 
+.flash {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.75rem;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.flash-alert {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.auth-page {
+  width: min(100%, 31rem);
+  margin: 0 auto;
+}
+
+.auth-page h1 {
+  margin-bottom: 1.5rem;
+}
+
+.auth-form {
+  gap: 1.1rem;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.form-errors,
+.error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #fecaca;
+  border-radius: 0.75rem;
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.form-errors p {
+  margin: 0 0 0.35rem;
+}
+
+.form-errors ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
 .resource-form {
   display: grid;
   gap: 1.25rem;
@@ -214,6 +301,7 @@ label {
 input[type="text"],
 input[type="number"],
 input[type="email"],
+input[type="password"],
 textarea,
 select {
   width: 100%;

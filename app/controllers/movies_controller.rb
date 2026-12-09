@@ -2,22 +2,21 @@ class MoviesController < ApplicationController
   before_action :set_movie, only: %i[ show edit destroy update ]
 
   def index
-    @movies = Movie.all
+    @movies = Current.user.movies
   end
 
   def show
-    @movie = Movie.find(params[:id])
   end
 
   def new
-    @movie = Movie.new
+    @movie = Current.user.movies.build
   end
 
   def create
-    @movie = Movie.new(movie_params)
+    @movie = Current.user.movies.build(movie_params)
     if @movie.save
       lookup_poster(@movie)
-      redirect_to movies_path
+      redirect_to @movie
     else
       render :new, status: :unprocessable_entity
     end
@@ -34,7 +33,7 @@ class MoviesController < ApplicationController
   def update
     if @movie.update(movie_params)
       lookup_poster(@movie) if movie_details_changed? || @movie.poster_path.blank?
-      redirect_to movies_path
+      redirect_to @movie
     else
       render :edit, status: :unprocessable_entity
     end
@@ -42,7 +41,7 @@ class MoviesController < ApplicationController
 
   private
     def set_movie
-      @movie = Movie.find(params[:id])
+      @movie = Current.user.movies.find(params[:id])
     end
 
     def movie_params

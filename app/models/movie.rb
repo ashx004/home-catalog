@@ -1,4 +1,11 @@
 class Movie < ApplicationRecord
+  belongs_to :user
+
+  validates :title, presence: true
+  validates :director, presence: true
+  validates :movie_length, presence: true
+  validates :release_year, presence: true
+
   def poster_url(size: "w342")
     return if poster_path.blank?
 
