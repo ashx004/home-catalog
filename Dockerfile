@@ -2,8 +2,8 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t library .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name library library
+# docker build -t home-catalog .
+# docker run -d -p 8080:8080 -e PORT=8080 -e RAILS_MASTER_KEY=<value from config/master.key> --name home-catalog home-catalog
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
@@ -74,9 +74,10 @@ USER 1000:1000
 COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --chown=rails:rails --from=build /rails /rails
 
-# Entrypoint prepares the database.
+# The entrypoint only starts the requested process. Run migrations separately
+# as a one-off Cloud Run Job before deploying a new web revision.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start server via Thruster by default, this can be overwritten at runtime
-EXPOSE 80
+EXPOSE 8080
 CMD ["./bin/thrust", "./bin/rails", "server"]

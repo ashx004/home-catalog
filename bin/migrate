@@ -1,0 +1,4 @@
+#!/bin/bash -e
+
+# Run this image as a one-off Cloud Run Job before deploying a web revision.
+exec ./bin/rails db:prepare
