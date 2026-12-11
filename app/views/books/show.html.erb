@@ -15,8 +15,9 @@
     </div>
   </div>
 
-  <%= image_tag @book.cover_url,
-    alt: "Cover of #{@book.title}",
-    class: "media-cover",
-    onerror: "this.style.display='none'" if @book.cover_url %>
+  <% if @book.cover_image.attached? %>
+    <%= image_tag @book.cover_image, alt: "Cover of #{@book.title}", class: "media-cover" %>
+  <% elsif @book.cover_url %>
+    <%= image_tag @book.cover_url, alt: "Cover of #{@book.title}", class: "media-cover", onerror: "this.style.display='none'" %>
+  <% end %>
 </div>

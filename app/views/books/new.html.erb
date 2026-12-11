@@ -1,5 +1,49 @@
-<h1>New book</h1>
+<div class="page-header">
+  <div>
+    <h1>Add a book</h1>
+    <p class="page-intro">Search Open Library to prefill the details and save a local copy of its cover.</p>
+  </div>
+</div>
 
+<section class="catalog-search" aria-labelledby="book-search-heading">
+  <h2 id="book-search-heading">Find a book</h2>
+  <%= form_with url: new_book_path, method: :get, class: "catalog-search-form" do |form| %>
+    <%= form.search_field :catalog_query, value: params[:catalog_query], placeholder: "Title, author, or ISBN", aria: { label: "Search for a book" } %>
+    <%= form.submit "Search", class: "button button-primary" %>
+  <% end %>
+
+  <% if params[:catalog_query].present? %>
+    <% if @search_results.any? %>
+      <div class="catalog-results" aria-live="polite">
+        <% @search_results.each do |result| %>
+          <article class="catalog-result">
+            <% if result.cover_url %>
+              <%= image_tag result.cover_url, alt: "", class: "catalog-result-art", loading: "lazy" %>
+            <% else %>
+              <div class="catalog-result-art catalog-result-art-placeholder" aria-hidden="true">Book</div>
+            <% end %>
+            <div class="catalog-result-copy">
+              <h3><%= result.title %></h3>
+              <p><%= result.author %><%= " · #{result.published_year}" if result.published_year %></p>
+              <p class="catalog-result-meta"><%= "#{result.page_count} pages · " if result.page_count %>ISBN <%= result.isbn %></p>
+            </div>
+            <%= button_to "Add this book", import_books_path(
+              isbn: result.isbn,
+              title: result.title,
+              author: result.author,
+              page_count: result.page_count,
+              cover_url: result.cover_url
+            ), class: "button button-secondary", form_class: "catalog-import" %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="catalog-search-empty">No books with an ISBN were found. Try a more specific title, author, or ISBN.</p>
+    <% end %>
+  <% end %>
+</section>
+
+<h2 class="form-section-heading">Or add it manually</h2>
 <%= render "form", book: @book %>
 
 <div class="action-row">

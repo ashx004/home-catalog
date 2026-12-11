@@ -10,15 +10,33 @@ class MoviesController < ApplicationController
 
   def new
     @movie = Current.user.movies.build
+    @search_results = search_results
   end
 
   def create
     @movie = Current.user.movies.build(movie_params)
     if @movie.save
-      lookup_poster(@movie)
+      cache_poster(@movie)
       redirect_to @movie
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def import
+    details = Tmdb::MovieDetails.new(id: params[:tmdb_id]).call
+    unless details
+      redirect_to new_movie_path, alert: "We could not load that movie. Please try again or add it manually."
+      return
+    end
+
+    @movie = Current.user.movies.build(details.attributes)
+    if @movie.save
+      @movie.update_columns(tmdb_id: details.id, poster_path: details.poster_path)
+      cache_remote_poster(@movie, details.poster_url)
+      redirect_to @movie, notice: "Movie added to your catalog."
+    else
+      redirect_to new_movie_path, alert: @movie.errors.full_messages.to_sentence
     end
   end
 
@@ -32,7 +50,8 @@ class MoviesController < ApplicationController
 
   def update
     if @movie.update(movie_params)
-      lookup_poster(@movie) if movie_details_changed? || @movie.poster_path.blank?
+      @movie.poster_image.purge if movie_details_changed? && @movie.poster_image.attached?
+      cache_poster(@movie) if movie_details_changed? || @movie.poster_image.blank?
       redirect_to @movie
     else
       render :edit, status: :unprocessable_entity
@@ -52,6 +71,16 @@ class MoviesController < ApplicationController
       @movie.saved_change_to_title? || @movie.saved_change_to_release_year?
     end
 
+    def search_results
+      return [] if params[:catalog_query].blank?
+
+      Tmdb::MovieSearch.new(query: params[:catalog_query]).call
+    end
+
+    def cache_poster(movie)
+      lookup_poster(movie)
+    end
+
     def lookup_poster(movie)
       movie.update_columns(tmdb_id: nil, poster_path: nil) if movie_details_changed?
 
@@ -59,6 +88,20 @@ class MoviesController < ApplicationController
         title: movie.title,
         release_year: movie.release_year
       ).call
-      movie.update_columns(poster) if poster
+      return unless poster
+
+      movie.update_columns(poster)
+      cache_remote_poster(movie, movie.poster_url(size: "w500"))
+    end
+
+    def cache_remote_poster(movie, url)
+      return if url.blank?
+
+      Catalog::RemoteImageCache.new(
+        record: movie,
+        attachment: :poster_image,
+        url: url,
+        filename: "movie-poster-#{movie.id}"
+      ).call
     end
 end

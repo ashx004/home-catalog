@@ -1,5 +1,43 @@
-<h1>New movie</h1>
+<div class="page-header">
+  <div>
+    <h1>Add a movie</h1>
+    <p class="page-intro">Search TMDb to prefill the details and save a local copy of its poster.</p>
+  </div>
+</div>
 
+<section class="catalog-search" aria-labelledby="movie-search-heading">
+  <h2 id="movie-search-heading">Find a movie</h2>
+  <%= form_with url: new_movie_path, method: :get, class: "catalog-search-form" do |form| %>
+    <%= form.search_field :catalog_query, value: params[:catalog_query], placeholder: "Movie title", aria: { label: "Search for a movie" } %>
+    <%= form.submit "Search", class: "button button-primary" %>
+  <% end %>
+
+  <% if params[:catalog_query].present? %>
+    <% if @search_results.any? %>
+      <div class="catalog-results" aria-live="polite">
+        <% @search_results.each do |result| %>
+          <article class="catalog-result">
+            <% if result.poster_url %>
+              <%= image_tag result.poster_url, alt: "", class: "catalog-result-art", loading: "lazy" %>
+            <% else %>
+              <div class="catalog-result-art catalog-result-art-placeholder" aria-hidden="true">Movie</div>
+            <% end %>
+            <div class="catalog-result-copy">
+              <h3><%= result.title %></h3>
+              <p><%= result.release_year.presence || "Release year unavailable" %></p>
+              <p class="catalog-result-overview"><%= result.overview.presence || "No synopsis available." %></p>
+            </div>
+            <%= button_to "Add this movie", import_movies_path(tmdb_id: result.id), class: "button button-secondary", form_class: "catalog-import" %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="catalog-search-empty">No movies were found. Check your TMDb API key or try another title.</p>
+    <% end %>
+  <% end %>
+</section>
+
+<h2 class="form-section-heading">Or add it manually</h2>
 <%= render "form", movie: @movie %>
 <div class="action-row">
   <%= link_to "Back", movies_path, class: "button button-secondary" %>
