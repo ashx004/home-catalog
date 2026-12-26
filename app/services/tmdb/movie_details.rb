@@ -6,9 +6,9 @@ require "uri"
 module Tmdb
   class MovieDetails
     API_URL = "https://api.themoviedb.org/3/movie"
-    Result = Struct.new(:id, :title, :director, :movie_length, :release_year, :poster_path, keyword_init: true) do
+    Result = Struct.new(:id, :title, :director, :movie_length, :release_year, :poster_path, :genre, keyword_init: true) do
       def attributes
-        { title: title, director: director, movie_length: movie_length, release_year: release_year }
+        { title: title, director: director, movie_length: movie_length, release_year: release_year, genre: genre }
       end
 
       def poster_url(size: "w500")
@@ -34,7 +34,8 @@ module Tmdb
         director: directors(movie).presence || "Not listed",
         movie_length: movie["runtime"],
         release_year: movie["release_date"].to_s.first(4).presence,
-        poster_path: movie["poster_path"]
+        poster_path: movie["poster_path"],
+        genre: Array(movie["genres"]).filter_map { |genre| genre["name"] }.first
       )
     rescue JSON::ParserError, SocketError, SystemCallError, IOError, EOFError, Timeout::Error, Net::OpenTimeout, Net::ReadTimeout => error
       Rails.logger.warn("TMDb movie details lookup failed: #{error.message}")

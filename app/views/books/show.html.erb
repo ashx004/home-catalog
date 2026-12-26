@@ -6,6 +6,7 @@
           <h2>Author: <%= @book.author %></h2>
           <h2>Page count: <%= @book.page_count %></h2>
           <h2>ISBN: <%= @book.isbn %></h2>
+          <h2>Genre: <%= @book.genre.presence || "Not listed" %></h2>
         </div>
     <% end %>
     <div class="action-row">

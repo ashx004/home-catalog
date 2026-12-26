@@ -6,7 +6,15 @@ require "uri"
 module Tmdb
   class MovieSearch
     API_URL = "https://api.themoviedb.org/3/search/movie"
-    Result = Struct.new(:id, :title, :release_year, :overview, :poster_path, keyword_init: true) do
+    # Names for the genre_ids returned by search (GET /3/genre/movie/list).
+    GENRES = {
+      28 => "Action", 12 => "Adventure", 16 => "Animation", 35 => "Comedy",
+      80 => "Crime", 99 => "Documentary", 18 => "Drama", 10751 => "Family",
+      14 => "Fantasy", 36 => "History", 27 => "Horror", 10402 => "Music",
+      9648 => "Mystery", 10749 => "Romance", 878 => "Science Fiction",
+      10770 => "TV Movie", 53 => "Thriller", 10752 => "War", 37 => "Western"
+    }.freeze
+    Result = Struct.new(:id, :title, :release_year, :overview, :poster_path, :genre, keyword_init: true) do
       def poster_url(size: "w185")
         "https://image.tmdb.org/t/p/#{size}#{poster_path}" if poster_path.present?
       end
@@ -30,7 +38,8 @@ module Tmdb
           title: movie["title"],
           release_year: movie["release_date"].to_s.first(4).presence,
           overview: movie["overview"],
-          poster_path: movie["poster_path"]
+          poster_path: movie["poster_path"],
+          genre: GENRES[Array(movie["genre_ids"]).first]
         )
       end
     rescue JSON::ParserError, SocketError, SystemCallError, IOError, EOFError, Timeout::Error, Net::OpenTimeout, Net::ReadTimeout => error

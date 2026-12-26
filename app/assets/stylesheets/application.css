@@ -322,6 +322,21 @@ a:hover { color: #1d4ed8; }
   margin-top: 0.8rem;
 }
 
+.catalog-filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.resource-meta {
+  display: block;
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
 .catalog-search-empty {
   margin: 1rem 0 0;
   color: #475569;
@@ -436,6 +451,7 @@ select:focus {
   .media-details { grid-template-columns: 1fr; }
   .media-cover { width: min(100%, 18rem); }
   .catalog-search-form { grid-template-columns: 1fr; }
+  .catalog-filter-form { grid-template-columns: 1fr; }
   .catalog-result { grid-template-columns: 3.4rem minmax(0, 1fr); }
   .catalog-import { grid-column: 2; justify-self: start; }
 }

@@ -10,11 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_033655) do
+  create_schema "extensions"
 
-  create_table "action_text_rich_texts", force: :cascade do |t|
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "extensions.pg_stat_statements"
+  enable_extension "extensions.pgcrypto"
+  enable_extension "extensions.uuid-ossp"
+  enable_extension "pg_catalog.plpgsql"
+  enable_extension "vault.supabase_vault"
+
+  create_table "public.action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
     t.string "record_type", null: false
@@ -24,7 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.index ["record_type", "record_id", "name"], name: "index_action_text_rich_texts_uniqueness", unique: true
   end
 
-  create_table "active_storage_attachments", force: :cascade do |t|
+  create_table "public.active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
     t.bigint "record_id", null: false
@@ -34,7 +40,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
   end
 
-  create_table "active_storage_blobs", force: :cascade do |t|
+  create_table "public.active_storage_blobs", force: :cascade do |t|
     t.string "key", null: false
     t.string "filename", null: false
     t.string "content_type"
@@ -46,13 +52,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
-  create_table "active_storage_variant_records", force: :cascade do |t|
+  create_table "public.active_storage_variant_records", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "books", force: :cascade do |t|
+  create_table "public.books", force: :cascade do |t|
     t.string "title"
     t.string "author"
     t.integer "page_count"
@@ -60,10 +66,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.datetime "updated_at", null: false
     t.string "isbn"
     t.bigint "user_id", null: false
+    t.string "genre"
     t.index ["user_id"], name: "index_books_on_user_id"
   end
 
-  create_table "movies", force: :cascade do |t|
+  create_table "public.movies", force: :cascade do |t|
     t.string "title"
     t.string "director"
     t.integer "movie_length"
@@ -73,10 +80,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.integer "tmdb_id"
     t.string "poster_path"
     t.bigint "user_id", null: false
+    t.string "genre"
     t.index ["user_id"], name: "index_movies_on_user_id"
   end
 
-  create_table "sessions", force: :cascade do |t|
+  create_table "public.sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
     t.string "user_agent"
@@ -85,7 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
-  create_table "users", force: :cascade do |t|
+  create_table "public.users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
@@ -93,9 +101,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_220047) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "books", "users"
-  add_foreign_key "movies", "users"
-  add_foreign_key "sessions", "users"
+  add_foreign_key "public.active_storage_attachments", "public.active_storage_blobs", column: "blob_id"
+  add_foreign_key "public.active_storage_variant_records", "public.active_storage_blobs", column: "blob_id"
+  add_foreign_key "public.books", "public.users"
+  add_foreign_key "public.movies", "public.users"
+  add_foreign_key "public.sessions", "public.users"
+
 end

@@ -15,6 +15,10 @@
     <%= form.text_field :page_count %>
   </div>
   <div>
+    <%= form.label :genre %>
+    <%= form.text_field :genre, placeholder: "Leave blank to fill from Open Library when possible" %>
+  </div>
+  <div>
     <%= form.label :isbn %>
     <%= form.text_field :isbn %>
   </div>

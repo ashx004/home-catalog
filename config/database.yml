@@ -2,33 +2,30 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
-  username: <%= ENV.fetch("DATABASE_USERNAME", "postgres") %>
-  password: <%= ENV["DATABASE_PASSWORD"] %>
-  host: <%= ENV.fetch("DATABASE_HOST", "127.0.0.1") %>
-  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
 
 development:
   <<: *default
-  database: <%= ENV.fetch("DATABASE_NAME", "home_catalog") %>
+  url: <%= ENV["SUPABASE_DATABASE_URL"] %>
 
 test:
   <<: *default
-  database: <%= ENV.fetch("DATABASE_NAME", "home_catalog_test") %>
+  database: home_catalog_test
 
 production:
   primary: &primary_production
     <<: *default
-    database: <%= ENV.fetch("DATABASE_NAME", "home_catalog_production") %>
-    username: <%= ENV.fetch("DATABASE_USERNAME", "home_catalog") %>
-    password: <%= ENV.fetch("DATABASE_PASSWORD") %>
+    url: <%= ENV["SUPABASE_DATABASE_URL"] %>
+
   cache:
     <<: *primary_production
     database: <%= ENV.fetch("CACHE_DATABASE_NAME", "home_catalog_production_cache") %>
     migrations_paths: db/cache_migrate
+
   queue:
     <<: *primary_production
     database: <%= ENV.fetch("QUEUE_DATABASE_NAME", "home_catalog_production_queue") %>
     migrations_paths: db/queue_migrate
+
   cable:
     <<: *primary_production
     database: <%= ENV.fetch("CABLE_DATABASE_NAME", "home_catalog_production_cable") %>

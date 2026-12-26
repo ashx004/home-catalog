@@ -3,10 +3,30 @@
   <%= link_to "New book", new_book_path, class: "button button-primary" %>
 </div>
 
+<% if @genres.any? %>
+  <%= form_with url: books_path, method: :get, class: "catalog-filter-form" do |form| %>
+    <%= form.select :genre,
+          options_for_select([[ "All genres", "" ]] + @genres.map { |genre| [ genre, genre ] }, params[:genre]),
+          { aria: { label: "Filter by genre" } } %>
+    <%= form.select :sort,
+          options_for_select(
+            [ [ "Title", "title" ], [ "Genre", "genre" ], [ "Author", "author" ], [ "Newest", "newest" ] ],
+            @sort
+          ),
+          { aria: { label: "Sort by" } } %>
+    <%= form.submit "Apply", class: "button button-secondary" %>
+  <% end %>
+<% end %>
+
 <div class="resource-list" id="books">
   <% @books.each do |book| %>
     <div class="resource-card">
-      <%= link_to book.title, book_path(book) %>
+      <%= link_to book_path(book) do %>
+        <%= book.title %>
+        <% if book.genre.present? %>
+          <span class="resource-meta"><%= book.genre %></span>
+        <% end %>
+      <% end %>
     </div>
   <% end %>
 </div>

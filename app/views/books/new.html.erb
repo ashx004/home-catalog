@@ -25,13 +25,14 @@
             <div class="catalog-result-copy">
               <h3><%= result.title %></h3>
               <p><%= result.author %><%= " · #{result.published_year}" if result.published_year %></p>
-              <p class="catalog-result-meta"><%= "#{result.page_count} pages · " if result.page_count %>ISBN <%= result.isbn %></p>
+              <p class="catalog-result-meta"><%= "#{result.page_count} pages · " if result.page_count %>ISBN <%= result.isbn %><%= " · #{result.genre}" if result.genre %></p>
             </div>
             <%= button_to "Add this book", import_books_path(
               isbn: result.isbn,
               title: result.title,
               author: result.author,
               page_count: result.page_count,
+              genre: result.genre,
               cover_url: result.cover_url
             ), class: "button button-secondary", form_class: "catalog-import" %>
           </article>

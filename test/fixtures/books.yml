@@ -1,11 +1,17 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
-  author: MyString
-  page_count: 1
+  title: Alpha Book
+  author: Some Author
+  page_count: 100
+  isbn: "9780000000001"
+  genre: Fantasy
+  user: one
 
 two:
-  title: MyString
-  author: MyString
-  page_count: 1
+  title: Beta Book
+  author: Other Author
+  page_count: 90
+  isbn: "9780000000002"
+  genre: Mystery
+  user: one

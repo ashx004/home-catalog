@@ -1,8 +1,14 @@
 class MoviesController < ApplicationController
   before_action :set_movie, only: %i[ show edit destroy update ]
 
+  SORTS = %w[genre title year newest].freeze
+
   def index
+    @genres = Current.user.movies.available_genres
+    @sort = SORTS.include?(params[:sort]) ? params[:sort] : "title"
     @movies = Current.user.movies
+    @movies = @movies.with_genre(params[:genre]) if params[:genre].present?
+    @movies = sorted_movies(@movies)
   end
 
   def show
@@ -64,7 +70,7 @@ class MoviesController < ApplicationController
     end
 
     def movie_params
-      params.expect(movie: [ :title, :director, :movie_length, :release_year ])
+      params.expect(movie: [ :title, :director, :movie_length, :release_year, :genre ])
     end
 
     def movie_details_changed?
@@ -77,12 +83,35 @@ class MoviesController < ApplicationController
       Tmdb::MovieSearch.new(query: params[:catalog_query]).call
     end
 
+    def sorted_movies(scope)
+      case @sort
+      when "genre" then scope.sorted_by_genre
+      when "year" then scope.order(release_year: :desc, title: :asc)
+      when "newest" then scope.order(created_at: :desc)
+      else scope.sorted_by_title
+      end
+    end
+
     def cache_poster(movie)
       lookup_poster(movie)
+      fill_genre(movie)
+    end
+
+    # Manual adds only carry a TMDB id via the poster lookup; fetch full
+    # details to backfill genre, but never overwrite a manually entered one.
+    def fill_genre(movie)
+      return if movie.genre.present? || movie.tmdb_id.blank?
+
+      genre = Tmdb::MovieDetails.new(id: movie.tmdb_id).call&.genre
+      movie.update_columns(genre: genre) if genre.present?
     end
 
     def lookup_poster(movie)
-      movie.update_columns(tmdb_id: nil, poster_path: nil) if movie_details_changed?
+      if movie_details_changed?
+        updates = { tmdb_id: nil, poster_path: nil }
+        updates[:genre] = nil unless movie.saved_change_to_genre?
+        movie.update_columns(updates)
+      end
 
       poster = Tmdb::MoviePosterLookup.new(
         title: movie.title,

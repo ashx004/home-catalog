@@ -24,7 +24,7 @@
             <% end %>
             <div class="catalog-result-copy">
               <h3><%= result.title %></h3>
-              <p><%= result.release_year.presence || "Release year unavailable" %></p>
+              <p><%= result.release_year.presence || "Release year unavailable" %><%= " · #{result.genre}" if result.genre %></p>
               <p class="catalog-result-overview"><%= result.overview.presence || "No synopsis available." %></p>
             </div>
             <%= button_to "Add this movie", import_movies_path(tmdb_id: result.id), class: "button button-secondary", form_class: "catalog-import" %>

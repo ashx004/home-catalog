@@ -1,11 +1,17 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
-  director: MyString
-  movie_length: 1
+  title: Alpha Movie
+  director: Some Director
+  movie_length: 100
+  release_year: 2001
+  genre: Drama
+  user: one
 
 two:
-  title: MyString
-  director: MyString
-  movie_length: 1
+  title: Beta Movie
+  director: Other Director
+  movie_length: 90
+  release_year: 2002
+  genre: Comedy
+  user: one
